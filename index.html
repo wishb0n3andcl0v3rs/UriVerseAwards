@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh}[hidden]{display:none!important}img{max-width:100%}main{padding-top:28px}</style>
+<title>UriAwards 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,600;1,800&family=Manrope:wght@400;600;700;800&display=swap">
+<style>
+/* gala: un escenario de terciopelo, cabecera con trofeo, sobre lacrado y boletas doradas. Un solo tema oscuro a propósito */
+:root{color-scheme:dark;--bg:#0e1422;--card:#161e30;--ink:#f2f0ea;--muted:#9fa9bd;--line:#2c364d;--gold:#cfae6a;--gold2:#e8d4a2;--goldink:#1d1708;--rose:#7f93bd;
+--d:'Bodoni Moda',Georgia,serif;--b:'Manrope',system-ui,sans-serif}
+body{background:radial-gradient(ellipse 90% 420px at 50% 0,#5b2680 0,transparent 100%),var(--bg);color:var(--ink);font:16px/1.45 var(--b)}
+main{max-width:34rem;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+header{text-align:center}
+header svg{width:74px;height:84px;filter:drop-shadow(0 0 18px #f3c65f80)}
+h1{font:italic 800 clamp(3rem,16vw,5rem)/1 var(--d);margin:6px 0 2px;background:linear-gradient(100deg,#c99532 10%,var(--gold2) 45%,var(--gold) 55%,#fff6d5 70%,#c99532 95%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .08em}
+.year{font:600 1.1rem var(--d);letter-spacing:.5em;padding-left:.5em;color:var(--gold)}
+p{margin:0}.muted{color:var(--muted);text-align:center}
+.clock{text-align:center;border:1px solid var(--gold);outline:1px solid #f3c65f55;outline-offset:4px;border-radius:4px;padding:16px 10px;margin-inline:5px}
+.clock span.lab{font-size:.9rem;color:var(--muted)}
+#count{display:flex;justify-content:center;gap:8px;margin-top:10px;font-variant-numeric:tabular-nums}
+.t{flex:1;max-width:74px;background:linear-gradient(#fff0bd,#e9b446);color:var(--goldink);border-radius:8px;padding:8px 0 6px}
+.t b{display:block;font:800 1.9rem/1 var(--d)}.t small{font-size:.75rem;font-weight:700}
+.done{font:italic 800 1.6rem var(--d);color:var(--gold)}
+.card{background:linear-gradient(170deg,#3a1a57,var(--card) 60%);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:18px;padding:20px 16px 18px;box-shadow:0 18px 40px #0006}
+h2{font:italic 800 1.55rem/1.15 var(--d);text-align:center;margin:0 0 14px;color:var(--gold2);overflow-wrap:anywhere;text-wrap:balance}
+label.opt{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;margin-top:9px;cursor:pointer;background:#1c0b2b80;overflow-wrap:anywhere;font-weight:600;transition:border-color .2s,transform .2s,background .2s}
+label.opt:hover{border-color:var(--gold);transform:translateY(-1px)}
+label.opt:has(input:checked){background:linear-gradient(100deg,#e9b446,#fff0bd);border-color:#fff0bd;color:var(--goldink);box-shadow:0 0 22px #f3c65f66}
+input[type=radio]{appearance:none;margin:0;flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--gold);display:grid;place-content:center}
+input[type=radio]:checked{background:var(--goldink);border-color:var(--goldink)}
+input[type=radio]:checked::after{content:"★";color:var(--gold2);font-size:14px;line-height:1}
+.row{display:flex;gap:8px;margin-top:12px}
+input[type=text],input[type=password]{flex:1;min-width:0;font:inherit;padding:9px 12px;border-radius:10px;border:1px dashed var(--line);background:var(--bg);color:var(--ink)}
+button{font:700 .85rem var(--b);padding:9px 14px;border-radius:10px;border:0;background:var(--gold);color:var(--goldink);cursor:pointer}
+button.x{background:none;color:var(--muted);text-decoration:underline;font-weight:400;padding:4px}
+.item{display:flex;align-items:center;gap:6px}.item label{flex:1;min-width:0}
+.res{margin-top:12px;padding:12px;border-radius:14px;border:1px solid var(--line)}
+.res div:first-child{display:flex;justify-content:space-between;gap:10px;overflow-wrap:anywhere}
+.bar{height:8px;border-radius:8px;background:#ffffff1c;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--rose)}
+.win{font-weight:800;border-color:var(--gold);box-shadow:0 0 24px #f3c65f55;font-size:1.1rem}.win .bar i{background:var(--gold)}
+.conf{position:fixed;top:-12px;width:8px;height:14px;pointer-events:none;animation:fall 4s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:-1}
+#sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold2);box-shadow:0 0 8px 2px #f3c65f88;opacity:.2;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:1;transform:scale(1.6)}}
+header svg{animation:float 3.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(3deg);filter:drop-shadow(0 0 32px #f3c65fcc)}}
+h1{background-size:250% 100%;animation:shine 4s linear infinite}
+@keyframes shine{from{background-position:125% 0}to{background-position:-125% 0}}
+.year{animation:rise .9s .2s backwards}
+.clock{animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 28px #f3c65f66}}
+.flip{animation:flip .45s}
+@keyframes flip{from{transform:rotateX(90deg);opacity:.3}}
+.card.in{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(34px) scale(.96)}}
+.pop{animation:pop .45s}
+@keyframes pop{45%{transform:scale(1.05)}}
+.spark{position:fixed;z-index:20;pointer-events:none;color:var(--gold2);font-style:normal;text-shadow:0 0 8px #f3c65f;animation:spark .75s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--x),var(--y)) scale(.2) rotate(180deg);opacity:0}}
+.bar i{animation:grow 1.4s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes grow{from{width:0}}
+.win{animation:glow 2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.conf,.spark{display:none}*{animation:none!important;transition:none!important}}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.falta{display:block;font:italic 800 1.5rem/1.2 var(--d);color:var(--gold2)}
+.clock #count .t{max-width:90px}.clock .t b{font-size:2.5rem}
+dialog{width:min(30rem,calc(100% - 32px));box-sizing:border-box;border:2px solid var(--gold);border-radius:20px;background:linear-gradient(170deg,#44206a,#1c0b2b);color:var(--ink);padding:24px 18px;text-align:center;box-shadow:0 0 50px #f3c65f66}
+dialog[open]{animation:rise .5s}
+dialog::backdrop{background:#0b0313d9}
+dialog ul{list-style:none;padding:0;margin:16px 0;display:flex;flex-direction:column;gap:10px;text-align:left}
+dialog li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;overflow-wrap:anywhere}dialog li small{display:block;color:var(--muted)}
+.big{font-size:1.05rem;padding:15px;border-radius:14px}.big:disabled{opacity:.45;cursor:default}
+label.opt:has(input:disabled){cursor:default;transform:none}
+label.opt:has(input:disabled:not(:checked)){opacity:.5}
+/* versión sobria */
+body{background:radial-gradient(ellipse 90% 380px at 50% 0,#1d2a47,transparent),var(--bg)}
+h1{font-style:normal;font-weight:600;letter-spacing:-.01em;background:none;color:var(--ink);animation:rise .8s backwards}
+h2,.falta,.done{font-style:normal;font-weight:600;color:var(--ink)}
+header svg{width:52px;height:60px;filter:none;animation:rise .8s backwards}
+.year{font-size:.95rem}
+.clock{border-color:var(--line);outline:0;animation:none;border-radius:12px;background:var(--card)}
+.falta{font-size:1.15rem}
+.t{background:var(--bg);border:1px solid var(--line);color:var(--gold2)}.t small{color:var(--muted);font-weight:600}.clock .t b{font-size:2.1rem}
+.card{background:var(--card);border-radius:12px;border-top:2px solid var(--gold);box-shadow:0 10px 28px #0005}
+h2{font-size:1.3rem;text-align:left}
+label.opt{border-radius:8px;background:transparent}
+label.opt:has(input:checked){background:#cfae6a1f;border-color:var(--gold);color:var(--ink);box-shadow:none}
+input[type=radio]:checked{background:var(--gold);border-color:var(--gold)}input[type=radio]:checked::after{content:"✓";color:var(--goldink);font-weight:800}
+.big,button{border-radius:8px}
+dialog{background:var(--card);border-width:1px;border-radius:14px;box-shadow:0 24px 60px #000a}
+.win{box-shadow:none;animation:none;background:#cfae6a1f}
+.total{display:flex;justify-content:space-between;align-items:center;border-block:1px solid var(--line);padding:12px 2px;color:var(--muted)}.total b{font:600 1.9rem var(--d);color:var(--gold2)}
+dialog{max-height:90dvh;overflow-y:auto}
+.wa{background:#1f8f4e;color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;display:inline-block}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg viewBox="0 0 74 84" aria-hidden="true" fill="#f3c65f"><path d="M17 6h40v22c0 14-9 24-20 24S17 42 17 28z"/><path d="M17 12H5c0 16 6 24 17 25l-1-7c-6-2-9-6-9-12h5zM57 12h12c0 16-6 24-17 25l1-7c6-2 9-6 9-12h-5zM32 50h10v16H32zM22 66h30v6H22zM17 74h40v8H17z"/><path fill="#3b2302" d="M37 15l3.5 8 8.500.8-6.400 5.600 2 8.400-7.600-4.500-7.600 4.500 2-8.400-6.400-5.600 8.500-.8z"/></svg>
+<h1>UriAwards</h1><div class="year">2026</div>
+<p class="muted" style="margin-top:12px">Elegí un nominado por categoría. Una vez que confirmás, no se puede cambiar.</p></header>
+<div class="clock"><strong class="falta">Tiempo restante para la premiación</strong><span class="lab">Resultados el 1/1/2027 a las 13:00 (Argentina)<br>La votación cierra el 1/1 a las 00:00</span><div id="count"></div></div>
+<p id="status" class="muted" role="status">Cargando los votos…</p>
+<div id="namebox" hidden><label for="name"><strong>Tu nombre</strong></label><div class="row"><input type="text" id="name" maxlength="40" autocomplete="name" placeholder="Escribí tu nombre"></div></div>
+<div id="list" style="display:flex;flex-direction:column;gap:22px"></div>
+<form id="keyform" class="row"><input type="password" id="key" placeholder="Clave del organizador" aria-label="Clave del organizador" autocomplete="off"><button>Ver resultados</button></form>
+<p id="keymsg" class="muted" role="status"></p>
+</main>
+<dialog id="secret" aria-labelledby="sttl"><h2 id="sttl">Resultados</h2><div id="secretlist"></div><button type="button" id="sclose" class="big" style="margin-top:16px">Cerrar</button></dialog>
+<dialog id="thanks" aria-labelledby="ttl"><h2 id="ttl">¡Gracias por votar!</h2><p class="muted">Esto es lo que votaste:</p><ul id="mylist"></ul><h2 style="margin-top:8px">Compartilo en tus historias</h2>
+<img id="story" alt="Imagen para historias: Yo ya voté en los UriAwards 2026" style="width:55%;border-radius:12px;border:1px solid var(--line)">
+<p class="muted" id="sharehelp" style="margin:10px 0">Tocá “Compartir en historias” y elegí Instagram o WhatsApp.</p>
+<h2 style="margin-top:8px;text-align:center">Compartir el link</h2>
+<p id="msg" style="user-select:all;overflow-wrap:anywhere;border:1px dashed var(--line);border-radius:10px;padding:10px;margin-bottom:10px"></p>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:10px"><button type="button" id="copy" class="big">Copiar mensaje</button><a class="big wa" id="wa" target="_blank" rel="noopener" href="#">Enviar por WhatsApp</a></div>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button type="button" id="share" class="big">Compartir en historias</button><button type="button" id="save" class="big">Guardar imagen</button><button type="button" id="close" class="big">Cerrar</button></div></dialog>
+<script>
+const API='/api/votos';
+const CLOSE=Date.parse('2027-01-01T00:00:00-03:00'),END=Date.parse('2027-01-01T13:00:00-03:00');
+const CATS=[
+ {id:'proyecto',name:'Peor proyecto abandonado',noms:[['cancion','La canción triste'],['comic','El cómic'],['serie','La serie animada']]},
+ {id:'personaje',name:'Personaje más importante del Uriverso',noms:[['mariela','Mariela'],['cuarentena','Cuarentena'],['angelita','La Tía Angelita'],['maquina','La Máquina de Cortar Pasto de Germán']]},
+ {id:'frase',name:'Frase más icónica',noms:[['papas','“Mis papás se rompen el lomo laburando”'],['cono','“Coño”'],['naturaleza','“Yo puedo controlar la naturaleza”']]},
+ {id:'perro',name:'Mejor perro del Uriverso',noms:[['cuarentena','Cuarentena'],['cora','Cora'],['tita','Tita'],['luz','Luz de Ano (Luciano)']]}];
+const $=id=>document.getElementById(id);
+function el(t,p,...k){const e=Object.assign(document.createElement(t),p||{});e.append(...k);return e}
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const id=load('uri-id')||Math.random().toString(36).slice(2,12);save('uri-id',id);
+let done=load('uri-voto'),mine=done?done.votos:{},sending=false,server=null,offset=0,shown=false,storyFile=null;
+const now=()=>Date.now()+offset,closed=()=>now()>=CLOSE,over=()=>now()>=END;
+const status=t=>{$('status').textContent=t;$('status').hidden=!t};
+const post=body=>fetch(API,{method:'POST',body:JSON.stringify(body)}).then(r=>r.json());
+function ranking(c,res){return c.noms.map(([k,n])=>({n,v:res[c.id][k]||0})).sort((a,b)=>b.v-a.v)}
+function ready(){return !closed()&&!done&&!sending&&$('name').value.trim()&&CATS.every(c=>mine[c.id])}
+function render(){
+ const list=$('list');list.replaceChildren();
+ $('namebox').hidden=closed()||!!done;
+ if(server)list.append(el('div',{className:'total'},el('span',{textContent:'Votantes registrados'}),el('b',{textContent:String(server.total)})));
+ CATS.forEach((c,i)=>{
+  const card=el('section',{className:shown?'card':'card in',style:'animation-delay:'+i*.18+'s'},el('h2',{textContent:c.name}));
+  if(over()&&server&&server.resultados){
+   const t=ranking(c,server.resultados),total=t.reduce((s,x)=>s+x.v,0),max=t[0].v;
+   t.forEach(x=>{const w=total&&x.v===max,fill=el('i');fill.style.width=(total?x.v/total*100:0)+'%';
+    card.append(el('div',{className:'res'+(w?' win':'')},el('div',null,el('span',{textContent:(w?'Ganador: ':'')+x.n}),el('span',{textContent:x.v+(x.v===1?' voto':' votos')})),el('div',{className:'bar'},fill)))})
+  }else c.noms.forEach(([k,n])=>{
+   const r=el('input',{type:'radio',name:c.id,id:c.id+'-'+k,checked:mine[c.id]===k,disabled:!!done||sending||closed()});
+   r.onchange=()=>{mine[c.id]=k;const b=$('go');if(b)b.disabled=!ready();count()};
+   card.append(el('label',{className:'opt'},r,el('span',{textContent:n})))});
+  list.append(card)});
+ if(done&&!over()){const b=el('button',{type:'button',className:'big',textContent:'Ver mis votos y compartir'});b.onclick=showMine;list.append(b)}
+ if(!done&&!closed()){const b=el('button',{type:'button',className:'big',id:'go',textContent:sending?'Guardando…':'Confirmar mis votos',disabled:!ready()});b.onclick=confirmVotes;
+  list.append(b,el('p',{className:'muted',id:'hint'}));count()}
+ if(closed()&&!over())list.append(el('p',{className:'muted',textContent:'La votación cerró. Los resultados salen a las 13:00.'}));
+ shown=true}
+function count(){const h=$('hint');if(h)h.textContent='Elegiste '+CATS.filter(c=>mine[c.id]).length+' de '+CATS.length+'. Después de confirmar no se pueden cambiar.'}
+async function confirmVotes(){if(!ready())return;const name=$('name').value.trim();sending=true;status('');render();
+ try{const r=await post({accion:'votar',id,nombre:name,votos:mine});if(!r.ok)throw new Error(r.error);
+  done={nombre:name,votos:mine};save('uri-voto',done);sending=false;if(server)server.total++;render();showMine();confetti()}
+ catch(e){sending=false;status(e instanceof TypeError?'No se pudo conectar. Probá de nuevo.':e.message);render()}}
+const message=()=>'🏆 ¡Ya voté en los UriAwards 2026! Votá vos también: '+location.href.split('#')[0];
+function showMine(){
+ $('mylist').replaceChildren(...CATS.map(c=>el('li',null,el('small',{textContent:c.name}),el('strong',{textContent:(c.noms.find(n=>n[0]===mine[c.id])||[,''])[1]}))));
+ $('msg').textContent=message();$('wa').href='https://wa.me/?text='+encodeURIComponent(message());
+ makeStory();if(!$('thanks').open)$('thanks').showModal()}
+async function makeStory(){await document.fonts?.ready;const c=el('canvas',{width:1080,height:1920}),x=c.getContext('2d');
+ const g=x.createRadialGradient(540,500,50,540,700,1400);g.addColorStop(0,'#27375e');g.addColorStop(1,'#0b101c');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ x.strokeStyle='#cfae6a';x.lineWidth=4;x.strokeRect(60,60,960,1800);
+ x.textAlign='center';x.fillStyle='#cfae6a';x.save();x.translate(355,230);x.scale(5,5);
+ for(const d of ['M17 6h40v22c0 14-9 24-20 24S17 42 17 28z','M17 12H5c0 16 6 24 17 25l-1-7c-6-2-9-6-9-12h5z','M57 12h12c0 16-6 24-17 25l1-7c6-2 9-6 9-12h-5z','M32 50h10v16H32zM22 66h30v6H22zM17 74h40v8H17z'])x.fill(new Path2D(d));x.restore();
+ const t=(s,y,z,col)=>{x.fillStyle=col;x.font='600 '+z+'px "Bodoni Moda",Georgia,serif';x.fillText(s,540,y,880)};
+ t('YO YA VOTÉ',900,96,'#f2f0ea');t('en los',1010,52,'#9fa9bd');t('UriAwards',1190,190,'#e8d4a2');t('2 0 2 6',1290,64,'#cfae6a');
+ t(done?done.nombre:'',1480,60,'#f2f0ea');t('Ganadores: 1 de enero a las 13:00',1720,46,'#9fa9bd');
+ $('story').src=c.toDataURL('image/png');
+ c.toBlob(b=>{if(b)storyFile=new File([b],'uriawards-historia.png',{type:'image/png'})},'image/png')}
+$('share').onclick=async()=>{
+ if(storyFile&&navigator.canShare&&navigator.canShare({files:[storyFile]})){
+  navigator.clipboard?.writeText(message()).catch(()=>{});
+  try{await navigator.share({files:[storyFile],text:message()})}catch(e){}}
+ else $('save').click()};
+$('save').onclick=()=>el('a',{href:$('story').src,download:'uriawards-historia.png'}).click();
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(message());$('copy').textContent='¡Copiado!'}catch(e){getSelection().selectAllChildren($('msg'))}};
+$('close').onclick=()=>$('thanks').close();
+$('sclose').onclick=()=>$('secret').close();
+$('keyform').onsubmit=async e=>{e.preventDefault();const clave=$('key').value;$('key').value='';$('keymsg').textContent='Cargando…';
+ try{const r=await post({accion:'resultados',clave});if(!r.ok){$('keymsg').textContent=r.error;return}
+  $('keymsg').textContent='';
+  const row=(a,b)=>el('div',{style:'display:flex;justify-content:space-between;gap:10px;padding-top:6px'},el('span',{textContent:a}),el('b',{textContent:b}));
+  $('secretlist').replaceChildren(el('section',{style:'text-align:left'},el('strong',{textContent:'Quiénes votaron ('+r.votantes.length+')'}),...r.votantes.map(v=>row(String(v),''))),
+   ...CATS.map(c=>el('section',{style:'margin-top:16px;text-align:left'},el('strong',{textContent:c.name}),...ranking(c,r.resultados).map(t=>row(t.n,String(t.v))))));
+  $('secret').showModal()}catch(err){$('keymsg').textContent='No se pudo conectar.'}};
+$('name').oninput=()=>{const b=$('go');if(b)b.disabled=!ready()};
+// música original sintetizada
+let ac,out,nextT=0,step=0,playing=false;
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function tone(m,t,d,type,vol,cut,att){const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();o.type=type;o.frequency.value=hz(m);f.type='lowpass';f.frequency.value=cut;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.setValueAtTime(vol,t+d*.7);g.gain.linearRampToValueAtTime(0,t+d);o.connect(f).connect(g).connect(out);o.start(t);o.stop(t+d+.05)}
+function drum(t,vol){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.3);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g).connect(out);o.start(t);o.stop(t+.55)}
+const CHORDS=[[38,62,65,69],[34,62,65,70],[41,65,69,72],[36,64,67,72]],MELODY=[[74,77],[77,82],[81,84],[79,76]],S=.19;
+function schedule(){while(nextT<ac.currentTime+.4){const bar=Math.floor(step/16),k=step%16,c=CHORDS[bar%4];
+ if(k===0){for(const m of c.slice(1))tone(m-12,nextT,S*16,'sawtooth',.05,1100,.25);tone(c[0],nextT,S*16,'sawtooth',.11,420,.08)}
+ tone(c[1+[0,1,2,1][k%4]],nextT,S*.9,'sawtooth',k%4?.025:.045,2200,.01);
+ if([0,6,8,11,14].includes(k))drum(nextT,k===0?.55:.3);
+ if(bar%8>=4&&k%8===0){const n=MELODY[bar%4][k/8];tone(n,nextT,S*8,'sawtooth',.07,2600,.06);tone(n-12,nextT,S*8,'square',.035,1400,.06)}
+ nextT+=S;step++}}
+function music(){if(playing){ac.resume();return}const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();ac.resume();out=ac.createDynamicsCompressor();out.connect(ac.destination);nextT=ac.currentTime+.05;playing=true;schedule();setInterval(schedule,100)}
+document.addEventListener('pointerup',music);document.addEventListener('keydown',music);
+function confetti(){for(let i=0;i<90;i++){const c=el('i',{className:'conf'});c.style.cssText='left:'+Math.random()*100+'%;background:'+['#cfae6a','#e8d4a2','#f2f0ea','#7f93bd'][i%4]+';animation-delay:'+Math.random()*2+'s';document.body.append(c);setTimeout(()=>c.remove(),6500)}}
+let wasOver=false,wasClosed=closed();
+function tick(){
+ const s=Math.max(0,Math.ceil((END-now())/1000)),p=v=>String(v).padStart(2,'0'),box=$('count');
+ if(over())box.replaceChildren(el('div',{className:'done',textContent:'¡Ya están los ganadores!'}));
+ else{if(box.children.length!==4)box.replaceChildren(...['días','horas','min','seg'].map(u=>el('div',{className:'t'},el('b'),el('small',{textContent:u}))));
+  [Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].forEach((v,k)=>{const n=box.children[k].firstChild;if(n.textContent!==p(v)){n.textContent=p(v);n.classList.remove('flip');void n.offsetWidth;n.classList.add('flip')}})}
+ if(closed()!==wasClosed){wasClosed=closed();render()}
+ if(over()!==wasOver){wasOver=over();refresh().then(()=>{if(wasOver)confetti()})}}
+async function refresh(){
+ try{const r=await fetch(API).then(x=>x.json());server=r;offset=r.ahora-Date.now();status('')}
+ catch(e){status(API?'No se pueden cargar los votos. Reintentando…':'Falta conectar la base de votos.')}
+ render()}
+render();tick();setInterval(tick,1000);refresh();setInterval(refresh,20000);
+</script>
+</body>
+</html>
